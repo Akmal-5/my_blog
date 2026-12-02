@@ -1,0 +1,36 @@
+from typing import Annotated
+from app.core.exceptions import EmailAlreadyExistsError , NicknameAlreadyExistsError , UserNotFoundError
+from app.db.session import get_session
+from app.schemas.users import UserCreate , UserRead
+from app.service.users import UserService
+from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter , Depends , status , HTTPException
+
+router = APIRouter(prefix="/users" , tags=["Users"])
+
+@router.post("/create" , response_model=UserRead , status_code=status.HTTP_201_CREATED)
+async def create_user (session : Annotated[AsyncSession , Depends(get_session)] ,
+                       user : UserCreate
+                       ) :
+    
+    result = UserService(session)
+    
+    try :
+        return await result.service_create_user(user)
+    except (EmailAlreadyExistsError , NicknameAlreadyExistsError) as e:
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT ,
+                            detail= f"{e}"
+                            )
+        
+@router.get("/{user_id}" , response_model=UserRead)
+async def get_user (session : Annotated[AsyncSession , Depends(get_session)] ,
+                    user_id : int
+                    ) :
+    result = UserService(session)
+    
+    try :
+        return await result.service_get_user(user_id)
+    except UserNotFoundError :
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
+                            detail="Пользователь не  найден !"
+                            )

@@ -1,0 +1,23 @@
+[project]
+name = "my-blog-v-2"
+version = "0.1.0"
+description = ""
+authors = [
+    {name = "Akmal"}
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi[standard] (>=0.165.0,<0.166.0)",
+    "sqlalchemy[asyncio] (>=2.1.9,<3.0.0)",
+    "alembic (>=1.20.1,<2.0.0)",
+    "asyncmy (>=0.2.18,<0.3.0)",
+    "pydantic[email] (>=2.14.4,<3.0.0)",
+    "pydantic-settings (>=2.16.3,<3.0.0)"
+]
+
+[tool.fastapi]
+entrypoint ="app.main:app"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
