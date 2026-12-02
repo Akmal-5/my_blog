@@ -40,3 +40,15 @@ class UserService :
             raise UserNotFoundError("Пользователь не найден !")
         
         return get_user_id
+    
+    async def service_delete_user (self , user_id : int) :
+    
+        user = UserRepository(self.session)
+        
+        get_user = await user.get_user_by_id(user_id)
+        
+        if get_user is None :
+            raise UserNotFoundError("Пользователь не найден")
+        
+        await user.repository_delete_user(get_user)
+        await self.session.commit()

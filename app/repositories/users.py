@@ -25,7 +25,6 @@ class UserRepository :
         
         return await self.session.scalar(stmt)    
     
-    
     async def get_user_by_id (self , user_id : int) :
         return await self.session.get(User , user_id)
     
@@ -39,3 +38,8 @@ class UserRepository :
         self.session.add(create)
         await self.session.flush()
         return create
+    
+    #Для удаление нам нужно использовать объект
+    async def repository_delete_user (self, user : User) :
+        
+        await self.session.delete(user)

@@ -34,3 +34,18 @@ async def get_user (session : Annotated[AsyncSession , Depends(get_session)] ,
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
                             detail="Пользователь не  найден !"
                             )
+        
+        
+@router.delete("/{user_id}" ,  status_code=status.HTTP_204_NO_CONTENT)
+async def delete_user (session : Annotated[AsyncSession , Depends(get_session)] ,
+                       user_id : int
+                       ) :
+    result = UserService(session)
+    
+    try :
+        await result.service_delete_user(user_id)
+        
+    except UserNotFoundError :
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,
+                            detail="Пользователь не найден"
+                            )
