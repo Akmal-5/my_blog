@@ -12,17 +12,17 @@ class UserService :
         
         user_get = UserRepository(self.session)
         
-        get_user_email = await user_get.get_user_by_email(user.email)
+        get_user_nickname = await user_get.get_uesr_by_nickname(user.nickname)
         
-        get_user_nuckname = await user_get.get_uer_by_nickname(user.nickname)
-        
-        if get_user_nuckname is not None :
+        if get_user_nickname is not None :
             raise NicknameAlreadyExistsError("Пользователь с таким ником уже существует")
+        
+        get_user_email = await user_get.get_user_by_email(user.email)
         
         if get_user_email  is not None :
             raise EmailAlreadyExistsError ("Пользователь с такой почтой уже существует")
         
-        result =  await user_get.db_user(user)
+        result =  await user_get.create_user(user)
         
         await self.session.commit()
         await self.session.refresh(result)

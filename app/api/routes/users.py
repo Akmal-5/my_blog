@@ -19,7 +19,7 @@ async def create_user (session : Annotated[AsyncSession , Depends(get_session)] 
         return await result.service_create_user(user)
     except (EmailAlreadyExistsError , NicknameAlreadyExistsError) as e:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT ,
-                            detail= f"{e}"
+                            detail= str(e)
                             )
         
 @router.get("/{user_id}" , response_model=UserRead)

@@ -17,7 +17,7 @@ class UserRepository :
         
         return await self.session.scalar(stmt)
     
-    async def get_uer_by_nickname (self , nickname : str) :
+    async def get_uesr_by_nickname (self , nickname : str) :
         
         stmt = select(User).where(
             User.nickname == nickname
@@ -25,10 +25,12 @@ class UserRepository :
         
         return await self.session.scalar(stmt)    
     
+    
     async def get_user_by_id (self , user_id : int) :
         return await self.session.get(User , user_id)
     
-    async def db_user (self , user : UserCreate) :
+    
+    async def create_user (self , user : UserCreate) :
         create = User(
             nickname = user.nickname,
             email = user.email,
