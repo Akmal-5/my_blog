@@ -1,9 +1,9 @@
-from pydantic import BaseModel , EmailStr , ConfigDict
+from pydantic import BaseModel , EmailStr , ConfigDict , Field
 
 class UserCreate (BaseModel) :
-    nickname : str
-    email : EmailStr
-    password : str
+    nickname : str = Field(max_length=90)
+    email : EmailStr = Field(max_length=100)
+    password : str = Field(max_length=100)
     
 class UserRead (BaseModel) :
     
