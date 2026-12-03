@@ -12,3 +12,6 @@ class EmailAlreadyExistsError (UserConflictError) :
 
 class NicknameAlreadyExistsError (UserConflictError):
     pass
+
+class UserAlreadyExistsError (UserConflictError) :
+    pass

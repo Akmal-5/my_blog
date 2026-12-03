@@ -12,3 +12,8 @@ class UserRead (BaseModel) :
     id : int
     nickname : str
     email : EmailStr
+
+class UserUpdate (BaseModel) :
+    
+    nickname : str | None = None
+    email : EmailStr | None = None

@@ -17,7 +17,7 @@ class UserRepository :
         
         return await self.session.scalar(stmt)
     
-    async def get_uesr_by_nickname (self , nickname : str) :
+    async def get_user_by_nickname (self , nickname : str) :
         
         stmt = select(User).where(
             User.nickname == nickname
@@ -34,12 +34,20 @@ class UserRepository :
             nickname = user.nickname,
             email = user.email,
             password = user.password
+            
         )
         self.session.add(create)
         await self.session.flush()
         return create
     
-    #Для удаление нам нужно использовать объект
+    async def update_user (self , user : User , update_data : dict ):
+        
+        for field , value in update_data.items():   
+            setattr(user , field , value)
+            
+        await self.session.flush()
+        return user  
+
     async def repository_delete_user (self, user : User) :
         
         await self.session.delete(user)
