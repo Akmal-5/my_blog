@@ -1,17 +1,20 @@
 class AppError (Exception) :
     pass
 
-class UserConflictError (AppError): 
+class NotFoundError (AppError) :
     pass
 
-class UserNotFoundError (AppError) :
+class ConflictError (AppError):
+    pass
+    
+class UserNotFoundError (NotFoundError) :
     pass
 
-class EmailAlreadyExistsError (UserConflictError) :
+class EmailAlreadyExistsError (ConflictError) :
     pass
 
-class NicknameAlreadyExistsError (UserConflictError):
+class NicknameAlreadyExistsError (ConflictError):
     pass
 
-class UserAlreadyExistsError (UserConflictError) :
+class UserAlreadyExistsError (ConflictError) :
     pass
