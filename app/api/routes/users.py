@@ -6,7 +6,7 @@ from fastapi import APIRouter , Depends , status
 
 router = APIRouter(prefix="/users" , tags=["Users"])
 
-@router.post("/create" , response_model=UserRead , status_code=status.HTTP_201_CREATED)
+@router.post("" ,response_model=UserRead , status_code=status.HTTP_201_CREATED)
 async def create_user (user_service : Annotated [UserService , Depends(get_user_service)] ,
                        user : UserCreate
                        ) :

@@ -29,11 +29,11 @@ class UserRepository :
         return await self.session.get(User , user_id)
     
     
-    async def create_user (self , user : UserCreate) :
+    async def create_user (self , user : UserCreate , hashed_password : str) :
         create = User(
             nickname = user.nickname,
             email = user.email,
-            password = user.password
+            password = hashed_password
             
         )
         self.session.add(create)

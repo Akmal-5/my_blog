@@ -1,4 +1,5 @@
 from app.models.user import User
+from app.core.security import  hash_password , verify_password
 from app.core.exceptions import (EmailAlreadyExistsError ,
                                  NicknameAlreadyExistsError ,
                                  UserNotFoundError,
@@ -26,9 +27,12 @@ class UserService :
         if get_user_email  is not None :
             raise EmailAlreadyExistsError ("Пользователь с такой почтой уже существует.")
         
-        try :
-            result =  await self.repo.create_user(user)
+        hashed_password = hash_password(user.password)
+        
+        try :            
+            result =  await self.repo.create_user(user , hashed_password)
             await self.session.commit()
+            
         except IntegrityError :
             raise UserAlreadyExistsError("Пользователь с такими данными уже существует")
         return result
