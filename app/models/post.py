@@ -12,7 +12,7 @@ class Post (Base) :
     __tablename__ = "posts"
     title : Mapped[str] = mapped_column(String(70))
     content : Mapped[str] = mapped_column(Text)
-    user_id : Mapped[int] = mapped_column(ForeignKey("users.id" , onupdate="CASCADE"))
+    user_id : Mapped[int] = mapped_column(ForeignKey("users.id" , ondelete="CASCADE"))
     
     user : Mapped["User"] = relationship(
         back_populates="posts"
