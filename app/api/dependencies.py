@@ -18,22 +18,36 @@ def get_user_service (
     return UserService(session)
 
 def get_auth_service (
-    session : Annotated[AsyncSession , Depends(get_session)],
+    session : Annotated[AsyncSession , Depends(get_session)]
 ) -> AuthService:
     return AuthService(session)
 
-def get_current_user_id(credentials : Annotated[HTTPAuthorizationCredentials , Depends(security)]) :
-    try :
-        payload = jwt.decode(credentials.credentials , SECRET_KEY , algorithms=[ALGORITHM])
-        
+def decode_token (token : str , expected_type : str):
+    try:
+        payload = jwt.decode(token ,  SECRET_KEY, algorithms=[ALGORITHM])
+    
     except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED , 
-                            detail= "Token expired"
-                            )
-        
-    except jwt.InvalidTokenError :
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
-                            detail="Invalid token"
+                            detail="Token expired"
                             )
-        
-    return int(payload["sub"])
+    except jwt.InvalidTokenError :
+             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
+                                 detail="Invalid token"
+                                 )
+             
+           
+    if payload.get("type") != expected_type :
+             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
+                                 detail = "Invalid token"
+                                         )
+             
+    return int(payload["sub"])   
+    
+
+
+def get_current_user_id(credentials : Annotated[HTTPAuthorizationCredentials , Depends(security)]) :
+    return decode_token(credentials.credentials , "access")
+
+
+def get_refresh_user_id (credentials : Annotated[HTTPAuthorizationCredentials , Depends(security)]) :
+    return decode_token(credentials.credentials , "refresh")

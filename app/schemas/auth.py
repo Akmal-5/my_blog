@@ -7,4 +7,9 @@ class LoginRequest (BaseModel) :
 
 
 class TokenResponse (BaseModel): 
-    token : str
+    access_token : str
+    refresh_token : str
+    
+    
+class AccessTokenResponse (BaseModel) :
+    access_token : str

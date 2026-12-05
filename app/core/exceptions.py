@@ -25,3 +25,6 @@ class UserAlreadyExistsError (ConflictError) :
 
 class InvalidCredentialsError(AuthError):
     pass
+
+class InvalidTokenError(AuthError):
+    pass
