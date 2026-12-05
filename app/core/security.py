@@ -1,4 +1,3 @@
-from typing import Annotated
 from app.core.config import settings
 from datetime import datetime , timedelta , timezone
 import jwt
@@ -22,7 +21,7 @@ def create_access_token (user_id : int):
     
     payload = {
         "sub" : str(user_id),
-        "iat" : now, #Когда выдан
+        "iat" : now, # Когда выдан
         "exp" : now + timedelta(minutes=ACCESS_TOKEN_MINUTES) # Когда истекает
     }
     return jwt.encode(payload , SECRET_KEY , algorithm=ALGORITHM)

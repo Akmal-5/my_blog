@@ -1,4 +1,4 @@
-from app.core.exceptions import NotFoundError , ConflictError
+from app.core.exceptions import NotFoundError , ConflictError , AuthError
 from fastapi import FastAPI , Request ,  status
 from fastapi.responses import JSONResponse
 
@@ -15,5 +15,12 @@ def register_exception_handlers(app : FastAPI) :
     async def conflict_handler (request : Request , exc : ConflictError) :
         return JSONResponse(
             status_code=status.HTTP_409_CONFLICT,
+            content={"detail" : str(exc)}
+        )
+        
+    @app.exception_handler(AuthError)
+    async def autherror_handler (request : Request , exc : AuthError) :
+        return JSONResponse(
+            status_code=status.HTTP_401_UNAUTHORIZED,
             content={"detail" : str(exc)}
         )

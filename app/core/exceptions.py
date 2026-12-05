@@ -6,6 +6,9 @@ class NotFoundError (AppError) :
 
 class ConflictError (AppError):
     pass
+
+class AuthError (AppError) :
+    pass
     
 class UserNotFoundError (NotFoundError) :
     pass
@@ -17,4 +20,8 @@ class NicknameAlreadyExistsError (ConflictError):
     pass
 
 class UserAlreadyExistsError (ConflictError) :
+    pass
+
+
+class InvalidCredentialsError(AuthError):
     pass
