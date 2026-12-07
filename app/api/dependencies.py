@@ -2,6 +2,7 @@ from typing import Annotated
 from app.db.session import get_session
 from app.core.security import SECRET_KEY , ALGORITHM
 from app.service.users import UserService
+from app.service.posts import PostService
 from app.service.auth import AuthService
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -21,6 +22,12 @@ def get_auth_service (
     session : Annotated[AsyncSession , Depends(get_session)]
 ) -> AuthService:
     return AuthService(session)
+
+def get_post_service(
+    session : Annotated[AsyncSession , Depends(get_session)]
+) -> PostService:
+    return PostService(session)
+
 
 def decode_token (token : str , expected_type : str):
     try:

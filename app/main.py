@@ -10,6 +10,6 @@ register_exception_handlers(app)
 
 app.include_router(router_users)
 
-app.include_router(router_posts)
-
 app.include_router(reouter_auth)
+
+app.include_router(router_posts)

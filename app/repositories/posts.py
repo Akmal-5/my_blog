@@ -1,0 +1,35 @@
+from app.schemas.posts import  PostCreate
+from app.models.post import Post
+from sqlalchemy import select
+from sqlalchemy.orm import joinedload
+from sqlalchemy.ext.asyncio import AsyncSession
+
+
+class PostRepositories : 
+    def __init__(self , session : AsyncSession):
+        self.session = session
+        
+        
+    async def repo_get_posts (self , limit : int , offset : int) :
+        stmt = (
+                    select(Post)
+                    .options(joinedload(Post.user))
+                    .order_by(Post.id.desc())
+                    .limit(limit)
+                    .offset(offset)
+                )
+                
+        result =  await self.session.scalars(stmt)
+        return result.all()
+    
+    async def repo_create_post (self ,user_id : int ,  post : PostCreate) :
+        
+        new_post = Post(
+            title = post.title,
+            content = post.content,
+            user_id = user_id
+        )
+        
+        self.session.add(new_post)
+        await self.session.flush()
+        return new_post
