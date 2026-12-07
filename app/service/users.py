@@ -1,5 +1,5 @@
 from app.models.user import User
-from app.core.security import  hash_password , verify_password
+from app.core.security import  hash_password
 from app.core.exceptions import (EmailAlreadyExistsError ,
                                  NicknameAlreadyExistsError ,
                                  UserNotFoundError,
