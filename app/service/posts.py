@@ -1,4 +1,6 @@
+from app.core.exceptions import PostNotFoundError
 from app.schemas.posts import  PostCreate
+from app.schemas.posts import PostUpdate
 from app.repositories.posts import PostRepositories
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -20,3 +22,19 @@ class PostService :
         result =  await self.repo.repo_create_post(user_id , post)
         await self.session.commit()
         return result
+    
+    async def service_update_post (self , user_id : int , post_id : int ,  newdata : PostUpdate ):
+    
+        get_post = await self.repo.repo_get_post_by_id_and_user_id(post_id , user_id)
+        
+        if get_post is None :
+            raise PostNotFoundError("Пост не найден")
+        
+        update_data =  newdata.model_dump(exclude_unset=True , exclude_none=True)
+        
+        if not update_data: 
+            return get_post
+        
+        update_post_data = await self.repo.repo_update_post(get_post , update_data)
+        await self.session.commit()
+        return update_post_data

@@ -22,6 +22,12 @@ class PostRepositories :
         result =  await self.session.scalars(stmt)
         return result.all()
     
+    
+    async def repo_get_post_by_id_and_user_id (self , post_id : int , user_id : int) :
+        
+        stmt = select(Post).where(Post.id == post_id, Post.user_id == user_id)
+        return await self.session.scalar(stmt)
+    
     async def repo_create_post (self ,user_id : int ,  post : PostCreate) :
         
         new_post = Post(
@@ -33,3 +39,12 @@ class PostRepositories :
         self.session.add(new_post)
         await self.session.flush()
         return new_post
+    
+    async def repo_update_post (self , post: Post , update_data : dict) :
+        
+        for field , value in update_data.items() :
+            
+            setattr(post , field , value)
+            
+        await self.session.flush()
+        return post

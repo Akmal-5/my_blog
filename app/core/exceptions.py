@@ -28,3 +28,6 @@ class InvalidCredentialsError(AuthError):
 
 class InvalidTokenError(AuthError):
     pass
+
+class PostNotFoundError (NotFoundError) :
+    pass
