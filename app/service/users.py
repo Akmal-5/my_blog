@@ -62,7 +62,7 @@ class UserService :
         if user_get_nickname is not None and  user_get_nickname != user.nickname :
             get_nickname = await self.repo.get_user_by_nickname(user_get_nickname)
             if get_nickname is not None :
-                raise NicknameAlreadyExistsError("Пользователь с таким ником уже существуею.")
+                raise NicknameAlreadyExistsError("Пользователь с таким ником уже существует.")
     
     async def _check_email_free (self , user : User , update_data : dict) :
         user_get_email = update_data.get("email")
