@@ -10,7 +10,7 @@ class PostService :
         self.session = session
         self.repo = PostRepositories(self.session)
     
-    async def service_get_post (self , size : int , page : int):
+    async def service_get_posts (self , size : int , page : int):
         
         offset = (page - 1) * size
         
@@ -49,3 +49,13 @@ class PostService :
         
         await self.repo.repo_delete_post(post)
         await self.session.commit()
+        
+        
+    async def service_get_post (self , user_id , post_id : int) :
+        
+         post = await self.repo.repo_get_post_by_id_and_user_id(post_id , user_id)
+         
+         if post is None :
+                raise PostNotFoundError("Пост не найден")
+            
+         return post
