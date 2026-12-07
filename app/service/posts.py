@@ -38,3 +38,14 @@ class PostService :
         update_post_data = await self.repo.repo_update_post(get_post , update_data)
         await self.session.commit()
         return update_post_data
+    
+    
+    async def service_delete_post (self , user_id : int , post_id : int) :
+        
+        post = await self.repo.repo_get_post_by_id_and_user_id(post_id , user_id)
+        
+        if post is None :
+                raise PostNotFoundError("Пост не найден")
+        
+        await self.repo.repo_delete_post(post)
+        await self.session.commit()

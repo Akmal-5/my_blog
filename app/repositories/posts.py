@@ -48,3 +48,8 @@ class PostRepositories :
             
         await self.session.flush()
         return post
+    
+    
+    async def repo_delete_post (self , post : Post) :
+        
+        await self.session.delete(post)

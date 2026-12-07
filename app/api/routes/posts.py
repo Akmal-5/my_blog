@@ -2,7 +2,7 @@ from typing import Annotated
 from app.service.posts import PostService
 from app.schemas.posts import PostList , PostCreated , PostCreate , PostUpdate
 from app.api.dependencies import get_post_service , get_current_user_id
-from fastapi import APIRouter , Depends , Query
+from fastapi import APIRouter , Depends , Query , status
 
 router = APIRouter(prefix="/posts" , tags=["Posts"])
 
@@ -29,3 +29,11 @@ async def update_post (post_service : Annotated[PostService , Depends(get_post_s
                        newdata : PostUpdate
                        ) :
     return await post_service.service_update_post(user_id , post_id , newdata)
+
+@router.delete("/{post_id}" , status_code= status.HTTP_204_NO_CONTENT)
+async def delete_post (post_service : Annotated[PostService , Depends(get_post_service)],
+                       user_id : Annotated[int , Depends(get_current_user_id)],
+                       post_id : int
+                       ) :
+    
+    await post_service.service_delete_post(user_id , post_id)
