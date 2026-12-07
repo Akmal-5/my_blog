@@ -8,30 +8,27 @@ class PostCreate (BaseModel):
     content : str
     user_id : int
 
-class PostCreated(PostCreate) :
+class PostUpdate (BaseModel) :
+    title : str | None = None
+    content : str | None = None
+
+
+class PostBase(BaseModel) :
     model_config = ConfigDict(from_attributes=True)
     
     id : int
     title : str
     content : str
     user_id : int
+
+
+class PostShort(PostBase) :
+    pass 
     
+class PostRead (PostBase) :
     
-class PostRead (BaseModel) :
-    
-    model_config = ConfigDict(from_attributes=True)
-    
-    id : int
-    title : str
-    content : str
-    user_id : int
     user : UserPublic
 
     
 class PostList (BaseModel): 
     posts : list[PostRead]
-    
-    
-class PostUpdate (BaseModel) :
-    title : str | None = None
-    content : str | None = None
