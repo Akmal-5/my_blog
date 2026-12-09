@@ -1,6 +1,7 @@
 import math
 from app.core.exceptions import PostNotFoundError
 from app.schemas.posts import  PostCreate , PostUpdate , PostPage
+from app.schemas.pagination import PaginationParams
 from app.repositories.posts import PostRepositories
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -11,19 +12,19 @@ class PostService :
         self.session = session
         self.repo = PostRepositories(self.session)
     
-    async def service_get_posts (self , size : int , page : int):
+    async def service_get_posts (self , page_and_size :PaginationParams ):
         
-        offset = (page - 1) * size
+        offset = page_and_size.offset
         
-        get_post =  await self.repo.repo_get_posts(size , offset)
+        get_post =  await self.repo.repo_get_posts(page_and_size.size , offset)
         count_post = await self.repo.repo_get_countpost()
-        pages = math.ceil(count_post / size)
+        pages = math.ceil(count_post / page_and_size.size)
         
         return PostPage(
             items=get_post,
             total=count_post,
-            page=page,
-            size=size,
+            page=page_and_size.page,
+            size=page_and_size.size,
             pages=pages
         )        
     

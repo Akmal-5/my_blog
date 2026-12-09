@@ -1,6 +1,7 @@
 from typing import Annotated
 from app.service.posts import PostService
 from app.schemas.posts import PostShort , PostCreate , PostUpdate , PostPage
+from app.schemas.pagination import PaginationParams
 from app.api.dependencies import get_post_service , get_current_user_id
 from fastapi import APIRouter , Depends , Query , status
 
@@ -8,11 +9,10 @@ router = APIRouter(prefix="/posts" , tags=["Posts"])
 
 @router.get("" , response_model=PostPage)
 async def get_posts (post_service : Annotated[PostService , Depends(get_post_service)] ,
-                     size : Annotated[int , Query(ge=1 , le=10)] = 5,
-                     page : Annotated[int , Query(ge=1)] = 1
+                     page_size : Annotated[PaginationParams , Query()]
                      ) :
     
-    return await post_service.service_get_posts(size , page)
+    return await post_service.service_get_posts(page_size)
 
 @router.post("" , response_model=PostShort)
 async def create_post (post_service : Annotated[PostService , Depends(get_post_service)],
