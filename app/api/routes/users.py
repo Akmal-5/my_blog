@@ -27,7 +27,6 @@ async def update_user (user_service : Annotated [UserService , Depends(get_user_
                        ) :
     
         return await user_service.service_update_user(user_id , newdata)
-        
 
 @router.get("/{user_id}" , response_model=UserRead)
 async def get_user (user_service : Annotated [UserService , Depends(get_user_service)] ,

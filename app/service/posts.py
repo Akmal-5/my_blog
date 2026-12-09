@@ -1,8 +1,9 @@
+import math
 from app.core.exceptions import PostNotFoundError
-from app.schemas.posts import  PostCreate
-from app.schemas.posts import PostUpdate
+from app.schemas.posts import  PostCreate , PostUpdate , PostPage
 from app.repositories.posts import PostRepositories
 from sqlalchemy.ext.asyncio import AsyncSession
+
 
 class PostService :
     
@@ -14,8 +15,17 @@ class PostService :
         
         offset = (page - 1) * size
         
-        return await self.repo.repo_get_posts(size , offset)
-    
+        get_post =  await self.repo.repo_get_posts(size , offset)
+        count_post = await self.repo.repo_get_countpost()
+        pages = math.ceil(count_post / size)
+        
+        return PostPage(
+            items=get_post,
+            total=count_post,
+            page=page,
+            size=size,
+            pages=pages
+        )        
     
     async def service_create_post (self , user_id : int ,  post : PostCreate) :
         

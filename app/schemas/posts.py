@@ -3,32 +3,40 @@ from pydantic import BaseModel , Field , ConfigDict
 
 
 class PostCreate (BaseModel):
+    
+    title : str = Field(min_length=7 , max_length=70)
+    content : str = Field(min_length=1)
 
-    title : str = Field(max_length=70)
-    content : str
-    user_id : int
 
 class PostUpdate (BaseModel) :
-    title : str | None = None
-    content : str | None = None
-
+    
+    title : str|None = Field(default=None ,min_length=7 , max_length=70)
+    content : str | None = Field(default=None , min_length=1)
 
 class PostBase(BaseModel) :
-    model_config = ConfigDict(from_attributes=True)
     
+    model_config = ConfigDict(from_attributes=True)
     id : int
     title : str
-    content : str
+    content : str = Field(default=None , min_length=1)
     user_id : int
-
 
 class PostShort(PostBase) :
     pass 
+
+
+class PostRead (BaseModel) :
     
-class PostRead (PostBase) :
-    
+    model_config = ConfigDict(from_attributes=True) 
+    id : int
+    title : str
     user : UserPublic
 
+ 
+class PostPage (BaseModel):
     
-class PostList (BaseModel): 
-    posts : list[PostRead]
+    items : list[PostRead]
+    total : int
+    page : int
+    size : int
+    pages : int
