@@ -4,6 +4,7 @@ from app.core.security import SECRET_KEY , ALGORITHM
 from app.service.users import UserService
 from app.service.posts import PostService
 from app.service.auth import AuthService
+from app.service.comments import CommetService
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 import jwt
@@ -28,6 +29,10 @@ def get_post_service(
 ) -> PostService:
     return PostService(session)
 
+def get_post_comment (
+    session : AsyncSession
+) -> CommetService:
+    return CommetService(session)
 
 def decode_token (token : str , expected_type : str):
     try:
