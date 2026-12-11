@@ -4,9 +4,7 @@ from pydantic import BaseModel , ConfigDict
 class CreateComment (BaseModel) :
     
     text : str
-    
-    
-    
+       
 class ResponseComment (BaseModel) :
     
     model_config = ConfigDict(from_attributes=True)
@@ -14,6 +12,10 @@ class ResponseComment (BaseModel) :
     id : int
     text : str
     user_id : int
+
+class UpdateComment(BaseModel):
+
+    text : str | None = None
 
 class CommentRead (BaseModel):
     

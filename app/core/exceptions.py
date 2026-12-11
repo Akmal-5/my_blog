@@ -31,3 +31,7 @@ class InvalidTokenError(AuthError):
 
 class PostNotFoundError (NotFoundError) :
     pass
+
+
+class CommentNotGoundError (NotFoundError):
+    pass

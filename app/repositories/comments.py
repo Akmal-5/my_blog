@@ -38,10 +38,20 @@ class CommentRepository :
         ).where(Comment.post_id == post_id)
         
         
-        return await self.session.scalars(stmt)
-    
+        result = await self.session.scalars(stmt)
+        return result.all()
     
     async def get_count_comment (self , post_id):
         
         stmt = select(func.count()).select_from(Comment).where(Comment.post_id == post_id)
         return await self.session.scalar(stmt)
+    
+    async def repo_get_comment_user(self , comment_id : int, user_id : int , post_id : int):
+        stmt = select(Comment).where(Comment.id == comment_id , Comment.post_id == post_id , Comment.user_id == user_id)
+        return await self.session.scalar(stmt)
+    
+    async def repo_update_comment(self  ,comment : Comment,text : str):
+        comment.text = text
+        
+        await self.session.flush()
+        return comment

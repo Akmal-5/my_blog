@@ -1,8 +1,7 @@
 import math
-from app.schemas.comments import CreateComment
-from app.schemas.comments import CommentScrol
+from app.schemas.comments import CreateComment , CommentScrol , UpdateComment
 from app.schemas.pagination import PaginationParams
-from app.core.exceptions import PostNotFoundError
+from app.core.exceptions import PostNotFoundError , CommentNotGoundError
 from app.repositories.comments import CommentRepository
 from app.repositories.posts import PostRepositories
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -43,3 +42,25 @@ class CommetService :
             size=page_and_size.size,
             pages=pages
         )
+        
+        
+    async def service_update_comment(self , user_id : int , post_id : int ,comment_id : int , newcomment : UpdateComment) :
+        
+        post = await self.repo_post.repo_get_post_by_id(post_id)        
+        
+        if post is None:
+                raise PostNotFoundError("Пост не найден")
+        
+        comment = await self.repo_comment.repo_get_comment_user(comment_id, user_id , post_id)
+        
+        if comment is None :
+            raise CommentNotGoundError("Комментария не найдена !")
+        
+        update_data = newcomment.model_dump(exclude_unset=True ,exclude_none=True)
+        
+        if not update_data :
+            return comment
+        
+        update_comment = await self.repo_comment.repo_update_comment(comment , newcomment.text)
+        await self.session.commit()
+        return update_comment
