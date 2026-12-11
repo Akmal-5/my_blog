@@ -32,3 +32,11 @@ async def update_comment(comment_service : Annotated[CommetService , Depends(get
                       newcomment : UpdateComment
                       ):
     return await comment_service.service_update_comment(user_id , post_id , comment_id , newcomment)
+
+@router.delete("/{post_id}/{comment_id}" ,status_code=status.HTTP_204_NO_CONTENT)
+async def delete_comment (comment_service : Annotated[CommetService , Depends(get_comment_service)] ,
+                          user_id : Annotated[int , Depends(get_current_user_id)] ,
+                          post_id : int,
+                          comment_id : int
+                          ):
+    await comment_service.service_delete_comment(user_id , post_id , comment_id)

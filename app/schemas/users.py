@@ -1,9 +1,9 @@
 from pydantic import BaseModel , EmailStr , ConfigDict , Field
 
 class UserCreate (BaseModel) :
-    nickname : str = Field(max_length=90)
+    nickname : str = Field(min_length=3, max_length=90)
     email : EmailStr = Field(max_length=255)
-    password : str = Field(max_length=255)
+    password : str = Field(min_length=8 , max_length=255)
 
 class UserPublic (BaseModel) :
     
@@ -18,5 +18,5 @@ class UserRead (UserPublic) :
 
 class UserUpdate (BaseModel) :
     
-    nickname : str | None = None
-    email : EmailStr | None = None
+    nickname : str | None = Field(default=None , max_length=90)
+    email : EmailStr | None  = Field(default=None , max_length=90)

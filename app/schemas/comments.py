@@ -27,7 +27,7 @@ class CommentRead (BaseModel):
     
 class CommentScrol (BaseModel):
     
-    itmes : list[CommentRead]
+    items : list[CommentRead]
     total : int
     page : int
     size : int

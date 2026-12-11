@@ -36,7 +36,7 @@ class CommetService :
         count_comment = await self.repo_comment.get_count_comment(post_id)
         pages = math.ceil(count_comment / page_and_size.size)
         return CommentScrol(
-            itmes=get_comment,
+            items=get_comment,
             total=count_comment,
             page=page_and_size.page,
             size=page_and_size.size,
@@ -64,3 +64,18 @@ class CommetService :
         update_comment = await self.repo_comment.repo_update_comment(comment , newcomment.text)
         await self.session.commit()
         return update_comment
+    
+    
+    async def service_delete_comment (self , user_id : int , post_id : int,comment_id :int):
+        post = await self.repo_post.repo_get_post_by_id(post_id)        
+                
+        if post is None:
+            raise PostNotFoundError("Пост не найден")
+                
+        comment = await self.repo_comment.repo_get_comment_user(comment_id, user_id , post_id)
+                
+        if comment is None :
+            raise CommentNotGoundError("Комментария не найдена !")
+        
+        await self.repo_comment.repo_delete_comment(comment)
+        await self.session.commit()

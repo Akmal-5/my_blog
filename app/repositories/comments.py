@@ -55,3 +55,6 @@ class CommentRepository :
         
         await self.session.flush()
         return comment
+    
+    async def repo_delete_comment (self , comment:Comment):
+        await self.session.delete(comment)
