@@ -1,7 +1,6 @@
 from app.schemas.users import UserPublic
 from pydantic import BaseModel , Field , ConfigDict
 
-
 class PostCreate (BaseModel):
     
     title : str = Field(min_length=7 , max_length=70)
@@ -16,10 +15,11 @@ class PostUpdate (BaseModel) :
 class PostBase(BaseModel) :
     
     model_config = ConfigDict(from_attributes=True)
+    
     id : int
     title : str
-    content : str = Field(default=None , min_length=1)
-    user_id : int
+    content : str = Field(min_length=1)
+    user : UserPublic
 
 class PostShort(PostBase) :
     pass 
@@ -28,6 +28,7 @@ class PostShort(PostBase) :
 class PostRead (BaseModel) :
     
     model_config = ConfigDict(from_attributes=True) 
+    
     id : int
     title : str
     user : UserPublic

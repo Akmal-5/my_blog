@@ -29,8 +29,8 @@ def get_post_service(
 ) -> PostService:
     return PostService(session)
 
-def get_post_comment (
-    session : AsyncSession
+def get_comment_service (
+    session : Annotated[AsyncSession , Depends(get_session)]
 ) -> CommetService:
     return CommetService(session)
 

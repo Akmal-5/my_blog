@@ -62,11 +62,12 @@ class PostService :
         await self.session.commit()
         
         
-    async def service_get_post (self , user_id , post_id : int) :
+    async def service_get_post (self, post_id : int) :
         
-         post = await self.repo.repo_get_post_by_id_and_user_id(post_id , user_id)
+         post = await self.repo.repo_get_post_detail(post_id)
          
          if post is None :
+             
                 raise PostNotFoundError("Пост не найден")
             
          return post

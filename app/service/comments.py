@@ -1,0 +1,45 @@
+import math
+from app.schemas.comments import CreateComment
+from app.schemas.comments import CommentScrol
+from app.schemas.pagination import PaginationParams
+from app.core.exceptions import PostNotFoundError
+from app.repositories.comments import CommentRepository
+from app.repositories.posts import PostRepositories
+from sqlalchemy.ext.asyncio import AsyncSession
+
+
+class CommetService :
+    
+    def __init__(self , session : AsyncSession):
+        self.session = session
+        self.repo_comment  = CommentRepository(self.session)
+        self.repo_post = PostRepositories(self.session)
+        
+    async def service_create_comment (self ,user_id : int , post_id : int ,  comment : CreateComment) :
+        post = await self.repo_post.repo_get_post_by_id(post_id)
+        
+        if post is None :
+            raise PostNotFoundError("Пост не найден")
+        
+        
+        new_comment = await self.repo_comment.repo_create_comment(user_id  , post.id , comment.text)
+        await self.session.commit()
+        return new_comment
+    
+    async def service_get_comments (self ,post_id : int , page_and_size : PaginationParams) :
+        post = await self.repo_post.repo_get_post_by_id(post_id)
+        
+        if post is None:
+            raise PostNotFoundError("Пост не найден")
+        
+        offset = page_and_size.offset
+        get_comment = await self.repo_comment.repo_get_posts( post_id,page_and_size.size , offset)
+        count_comment = await self.repo_comment.get_count_comment(post_id)
+        pages = math.ceil(count_comment / page_and_size.size)
+        return CommentScrol(
+            itmes=get_comment,
+            total=count_comment,
+            page=page_and_size.page,
+            size=page_and_size.size,
+            pages=pages
+        )

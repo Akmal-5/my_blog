@@ -23,10 +23,9 @@ async def create_post (post_service : Annotated[PostService , Depends(get_post_s
 
 @router.get("/{post_id}" , response_model=PostShort)
 async def get_post(post_service : Annotated[PostService , Depends(get_post_service)] ,
-                   user_id : int,
                    post_id : int
                    ) :
-    return await post_service.service_get_post(user_id , post_id)
+    return await post_service.service_get_post(post_id)
 
 
 @router.patch("/{post_id}" , response_model=PostShort)
