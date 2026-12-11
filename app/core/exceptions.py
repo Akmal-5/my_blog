@@ -9,7 +9,10 @@ class ConflictError (AppError):
 
 class AuthError (AppError) :
     pass
-    
+
+class ValidationAppError (AppError):
+    pass
+
 class UserNotFoundError (NotFoundError) :
     pass
 
@@ -34,4 +37,12 @@ class PostNotFoundError (NotFoundError) :
 
 
 class CommentNotGoundError (NotFoundError):
+    pass
+
+#Не верный формат
+class InvalidImageError (ValidationAppError):
+    pass
+
+#Слишком бальшой файл
+class ImageTooLargeError (ValidationAppError):
     pass
