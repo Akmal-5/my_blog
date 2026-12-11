@@ -4,6 +4,7 @@ from app.api.routes.auth import router as reouter_auth
 from app.api.routes.comments import router  as router_comments
 from app.api.exception_handlers import register_exception_handlers
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
 
@@ -16,3 +17,5 @@ app.include_router(reouter_auth)
 app.include_router(router_posts)
 
 app.include_router(router_comments)
+
+app.mount("/uploads" , StaticFiles(directory="uploads") , name="uploads")
