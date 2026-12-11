@@ -12,17 +12,14 @@ class PostUpdate (BaseModel) :
     title : str|None = Field(default=None ,min_length=7 , max_length=70)
     content : str | None = Field(default=None , min_length=1)
 
-class PostBase(BaseModel) :
+class PostShort(BaseModel) :
     
     model_config = ConfigDict(from_attributes=True)
     
     id : int
     title : str
     content : str = Field(min_length=1)
-    user : UserPublic
-
-class PostShort(PostBase) :
-    pass 
+    user_id : int
 
 
 class PostRead (BaseModel) :
