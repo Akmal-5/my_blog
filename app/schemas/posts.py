@@ -20,7 +20,7 @@ class PostShort(BaseModel) :
     title : str
     content : str = Field(min_length=1)
     user_id : int
-
+    image_path : str | None = None
 
 class PostRead (BaseModel) :
     
@@ -28,6 +28,7 @@ class PostRead (BaseModel) :
     
     id : int
     title : str
+    image_path : str | None = None
     user : UserPublic
 
  

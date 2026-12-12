@@ -1,3 +1,4 @@
+from app.core.config import settings
 from app.api.routes.users import router as router_users
 from app.api.routes.posts import router as router_posts
 from app.api.routes.auth import router as reouter_auth
@@ -18,4 +19,6 @@ app.include_router(router_posts)
 
 app.include_router(router_comments)
 
-app.mount("/uploads" , StaticFiles(directory="uploads") , name="uploads")
+settings.upload_file.mkdir(parents= True,exist_ok=True)
+
+app.mount("/uploads" , StaticFiles(directory = settings.upload_file) , name="uploads")
