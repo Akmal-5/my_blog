@@ -1,7 +1,7 @@
 from typing import Annotated
 from app.service.posts import PostService
 from app.storage.image import MAX_IMAGE_SIZE
-from app.schemas.posts import PostShort , PostCreate , PostUpdate , PostPage
+from app.schemas.posts import PostShort , PostCreate , PostUpdate , PostPage , PostRead
 from app.schemas.pagination import PaginationParams
 from app.api.dependencies import get_post_service , get_current_user_id
 from fastapi import APIRouter , Depends , Query , status , UploadFile , File
@@ -22,7 +22,7 @@ async def create_post (post_service : Annotated[PostService , Depends(get_post_s
                        ) :
     return await post_service.service_create_post(user_id , post)
 
-@router.get("/{post_id}" , response_model=PostShort)
+@router.get("/{post_id}" , response_model=PostRead)
 async def get_post(post_service : Annotated[PostService , Depends(get_post_service)] ,
                    post_id : int
                    ) :
