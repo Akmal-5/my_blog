@@ -39,3 +39,7 @@ class PostPage (BaseModel):
     page : int
     size : int
     pages : int
+    
+    
+class PostReadOnly(PostRead) :
+    content : str
