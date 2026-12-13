@@ -15,7 +15,7 @@ async def get_posts (post_service : Annotated[PostService , Depends(get_post_ser
     
     return await post_service.service_get_posts(page_size)
 
-@router.post("" , response_model=PostShort)
+@router.post("" , response_model=PostShort , status_code=status.HTTP_201_CREATED)
 async def create_post (post_service : Annotated[PostService , Depends(get_post_service)],
                        user_id : Annotated[int , Depends(get_current_user_id)],
                        post : PostCreate
@@ -46,7 +46,7 @@ async def delete_post (post_service : Annotated[PostService , Depends(get_post_s
     await post_service.service_delete_post(user_id , post_id)
     
     
-@router.post("/{post_id}/image")
+@router.post("/{post_id}/image" , response_model=PostShort)
 async def image_post(post_service : Annotated[PostService , Depends(get_post_service)] ,
                      user_id : Annotated[int , Depends(get_current_user_id)],
                      post_id : int,

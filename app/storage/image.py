@@ -37,4 +37,4 @@ def delete_image (filename : str | None):
         
         return 
     
-    (settings.upload_file).unlink(missing_ok=True)
+    (settings.upload_file / filename).unlink(missing_ok=True)
